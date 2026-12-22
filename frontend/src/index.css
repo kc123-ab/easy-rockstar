@@ -1,0 +1,22 @@
+/* Easy Rockstar palette: black + purple, minimal (variable names kept from the first theme) */
+:root {
+  --tolex: #0b0b0e;
+  --panel: #141418;
+  --panel-2: #1c1c22;
+  --line: #2a2a33;
+  --brass: #9b6bff;
+  --brass-dim: #5d3fb0;
+  --cream: #ececf1;
+  --muted: #8c8c99;
+  --good: #4fd1a5;
+  --warn: #c9a0ff;
+  --bad: #ff5c7a;
+  --font-display: "Oswald", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", Roboto, Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", Consolas, Menlo, monospace;
+  --blue: #9b6bff;
+  --blue-dim: #5d3fb0;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--tolex); color: var(--cream); font-family: var(--font-body); font-size: 15px; }

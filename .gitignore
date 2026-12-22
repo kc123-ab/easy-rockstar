@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.venv/
+__pycache__/
+*.pyc
+storage/
+*.db
+.env
+
+# offline pip wheels (install from PyPI instead)
+backend/wheels/

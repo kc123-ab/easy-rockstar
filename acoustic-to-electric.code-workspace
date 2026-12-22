@@ -1,0 +1,96 @@
+{
+  "folders": [
+    {
+      "path": "."
+    }
+  ],
+  "tasks": {
+    "version": "2.0.0",
+    "windows": {
+      "options": {
+        "shell": {
+          "executable": "cmd.exe",
+          "args": [
+            "/d",
+            "/c"
+          ]
+        }
+      }
+    },
+    "tasks": [
+      {
+        "label": "Setup backend (first time)",
+        "type": "shell",
+        "options": {
+          "cwd": "${workspaceFolder}/backend"
+        },
+        "windows": {
+          "command": "(if not exist .venv python -m venv .venv) && .venv\\Scripts\\python -m pip install --no-index --find-links wheels -r requirements.txt"
+        },
+        "command": "python3 -m venv .venv && .venv/bin/python -m pip install --timeout 120 --retries 10 -r requirements.txt",
+        "problemMatcher": []
+      },
+      {
+        "label": "Setup frontend (first time)",
+        "type": "shell",
+        "options": {
+          "cwd": "${workspaceFolder}/frontend"
+        },
+        "command": "npm install --fetch-timeout=300000 --fetch-retries=5",
+        "problemMatcher": []
+      },
+      {
+        "label": "Setup (first time)",
+        "dependsOn": [
+          "Setup backend (first time)",
+          "Setup frontend (first time)"
+        ],
+        "dependsOrder": "sequence",
+        "problemMatcher": []
+      },
+      {
+        "label": "Start backend",
+        "type": "shell",
+        "options": {
+          "cwd": "${workspaceFolder}/backend"
+        },
+        "windows": {
+          "command": ".venv\\Scripts\\python -m uvicorn main:app --reload --port 8000"
+        },
+        "command": ".venv/bin/python -m uvicorn main:app --reload --port 8000",
+        "isBackground": true,
+        "problemMatcher": []
+      },
+      {
+        "label": "Start frontend",
+        "type": "shell",
+        "options": {
+          "cwd": "${workspaceFolder}/frontend"
+        },
+        "command": "npm run dev",
+        "isBackground": true,
+        "problemMatcher": []
+      },
+      {
+        "label": "Start app",
+        "dependsOn": [
+          "Start backend",
+          "Start frontend"
+        ],
+        "problemMatcher": []
+      },
+      {
+        "label": "Diagnose (tools and network)",
+        "type": "shell",
+        "windows": {
+          "command": "echo === python === & python --version & where python & echo === node === & node --version & npm --version & echo === proxy vars === & set HTTP & set http & echo === pip config === & backend\\.venv\\Scripts\\python -m pip config list & echo === pypi reachable? === & backend\\.venv\\Scripts\\python -m pip index versions fastapi & echo === npm registry === & npm ping"
+        },
+        "command": "python3 --version; node --version; npm --version",
+        "problemMatcher": []
+      }
+    ]
+  },
+  "settings": {
+    "task.allowAutomaticTasks": "off"
+  }
+}
